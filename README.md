@@ -40,7 +40,9 @@ python -m pip install -r requirements.txt
 - `reports/validation_report.md` and `.json` — candidate key, reference, domain, numeric range, postal prefix, timestamp chronology, and category coverage checks.
 - `reports/eda_key_findings.md` — measured EDA summary, interpretation, assumptions, and limits.
 - `reports/analysis/` — aggregated EDA tables and 21 visualizations across sales, customers, products, sellers, delivery, satisfaction, and payments.
-- `excel/ecommerce_analysis.xlsx` — KPI, monthly sales, sorted category, and customer RFM segment workbook with charts.
+- `excel/ecommerce_analysis.xlsx` — nine-sheet formula-backed report with KPI build, monthly sales, category performance, customer purchase frequency/RFM, seller ranking, delivery, payments, three standard charts, and formula guide. It uses compact aggregates and includes no row-level customer/order data.
+- `documentation/excel_methodology.md` — workbook contents, measure definitions, formula logic, refresh instructions, and validation notes.
+- `sql/export_excel_inputs.sql` — exports compact PostgreSQL summaries used by the Excel workbook.
 - `sql/schema.sql`, `sql/data_import.sql`, and `sql/business_analysis_queries.sql` — relational schema, `\copy` import, and 35 documented business queries.
 - `documentation/sql_query_guide.md` — SQL definitions, setup instructions, query catalog, and interpretation guide.
 - `reconcile_sql.py` and `reports/sql_python_reconciliation.md` — rerun the query collection, compare imported row counts, headline KPIs, and RFM segment counts with Python.
@@ -64,4 +66,4 @@ Current revenue definition: merchandise item `price` summed for delivered orders
 
 ## Remaining work
 
-Expand Excel with formula-driven and pivot reports, build the five-page Power BI report, and write evidence-backed business recommendations. Power BI Desktop requires Windows; dashboard authoring needs a Windows machine or virtual machine.
+Remaining work: create native Excel PivotTables/PivotCharts if strict native pivot objects are required, build the five-page Power BI report, and write evidence-backed business recommendations. The current Excel workbook uses filterable formula-backed summaries and standard charts; this distinction is documented. Power BI Desktop requires Windows; dashboard authoring needs a Windows machine or virtual machine.
