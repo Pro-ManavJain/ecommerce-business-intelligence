@@ -1,0 +1,167 @@
+[
+  {
+    "file": "olist_customers_dataset.csv",
+    "rows_before": 99441,
+    "rows_after": 99441,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 0,
+    "nulls_by_column_before": {},
+    "date_parse_results": {},
+    "postal_prefix_columns_preserved_as_text": [
+      "customer_zip_code_prefix"
+    ]
+  },
+  {
+    "file": "olist_geolocation_dataset.csv",
+    "rows_before": 1000163,
+    "rows_after": 738332,
+    "exact_duplicate_rows_flagged_before_cleaning": 261831,
+    "rows_removed_from_processed_copy": 261831,
+    "removal_rationale": "Removed exact duplicate full rows from processed copy only; retained every distinct coordinate, city and state record.",
+    "null_cells_before": 0,
+    "nulls_by_column_before": {},
+    "date_parse_results": {},
+    "postal_prefix_columns_preserved_as_text": [
+      "geolocation_zip_code_prefix"
+    ]
+  },
+  {
+    "file": "olist_order_items_dataset.csv",
+    "rows_before": 112650,
+    "rows_after": 112650,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 0,
+    "nulls_by_column_before": {},
+    "date_parse_results": {
+      "shipping_limit_date": {
+        "source_missing": 0,
+        "parse_failures": 0
+      }
+    },
+    "postal_prefix_columns_preserved_as_text": []
+  },
+  {
+    "file": "olist_order_payments_dataset.csv",
+    "rows_before": 103886,
+    "rows_after": 103886,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 0,
+    "nulls_by_column_before": {},
+    "date_parse_results": {},
+    "postal_prefix_columns_preserved_as_text": []
+  },
+  {
+    "file": "olist_order_reviews_dataset.csv",
+    "rows_before": 99224,
+    "rows_after": 99224,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 145903,
+    "nulls_by_column_before": {
+      "review_comment_title": 87656,
+      "review_comment_message": 58247
+    },
+    "date_parse_results": {
+      "review_creation_date": {
+        "source_missing": 0,
+        "parse_failures": 0
+      },
+      "review_answer_timestamp": {
+        "source_missing": 0,
+        "parse_failures": 0
+      }
+    },
+    "postal_prefix_columns_preserved_as_text": []
+  },
+  {
+    "file": "olist_orders_dataset.csv",
+    "rows_before": 99441,
+    "rows_after": 99441,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 4908,
+    "nulls_by_column_before": {
+      "order_approved_at": 160,
+      "order_delivered_carrier_date": 1783,
+      "order_delivered_customer_date": 2965
+    },
+    "date_parse_results": {
+      "order_purchase_timestamp": {
+        "source_missing": 0,
+        "parse_failures": 0
+      },
+      "order_approved_at": {
+        "source_missing": 160,
+        "parse_failures": 0
+      },
+      "order_delivered_carrier_date": {
+        "source_missing": 1783,
+        "parse_failures": 0
+      },
+      "order_delivered_customer_date": {
+        "source_missing": 2965,
+        "parse_failures": 0
+      },
+      "order_estimated_delivery_date": {
+        "source_missing": 0,
+        "parse_failures": 0
+      }
+    },
+    "postal_prefix_columns_preserved_as_text": []
+  },
+  {
+    "file": "olist_products_dataset.csv",
+    "rows_before": 32951,
+    "rows_after": 32951,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 2448,
+    "nulls_by_column_before": {
+      "product_category_name": 610,
+      "product_name_lenght": 610,
+      "product_description_lenght": 610,
+      "product_photos_qty": 610,
+      "product_weight_g": 2,
+      "product_length_cm": 2,
+      "product_height_cm": 2,
+      "product_width_cm": 2
+    },
+    "date_parse_results": {},
+    "postal_prefix_columns_preserved_as_text": []
+  },
+  {
+    "file": "olist_sellers_dataset.csv",
+    "rows_before": 3095,
+    "rows_after": 3095,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 0,
+    "nulls_by_column_before": {},
+    "date_parse_results": {},
+    "postal_prefix_columns_preserved_as_text": [
+      "seller_zip_code_prefix"
+    ]
+  },
+  {
+    "file": "product_category_name_translation.csv",
+    "rows_before": 71,
+    "rows_after": 71,
+    "exact_duplicate_rows_flagged_before_cleaning": 0,
+    "rows_removed_from_processed_copy": 0,
+    "removal_rationale": null,
+    "null_cells_before": 0,
+    "nulls_by_column_before": {},
+    "date_parse_results": {},
+    "postal_prefix_columns_preserved_as_text": []
+  }
+]

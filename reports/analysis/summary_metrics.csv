@@ -1,0 +1,8 @@
+,value
+delivered_order_count,96478.0
+merchandise_revenue_item_price_sum,13221498.11
+aov_item_price_per_delivered_order,137.0415857501192
+customers_in_source_order_table,96096.0
+repeat_customer_keys_ge_2_orders,2997.0
+mean_delivery_days,12.558702304032053
+late_delivered_order_pct,8.112898544715783

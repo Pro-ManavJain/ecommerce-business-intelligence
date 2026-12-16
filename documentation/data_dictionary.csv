@@ -1,0 +1,53 @@
+file,column,observed_sample_type,null_count,null_pct,distinct_non_null_count
+olist_customers_dataset.csv,customer_id,string,0,0.0,99441
+olist_customers_dataset.csv,customer_unique_id,string,0,0.0,96096
+olist_customers_dataset.csv,customer_zip_code_prefix,integer-like text,0,0.0,14994
+olist_customers_dataset.csv,customer_city,string,0,0.0,not counted
+olist_customers_dataset.csv,customer_state,string,0,0.0,not counted
+olist_geolocation_dataset.csv,geolocation_zip_code_prefix,integer-like text,0,0.0,not counted
+olist_geolocation_dataset.csv,geolocation_lat,numeric-like text,0,0.0,not counted
+olist_geolocation_dataset.csv,geolocation_lng,numeric-like text,0,0.0,not counted
+olist_geolocation_dataset.csv,geolocation_city,string,0,0.0,not counted
+olist_geolocation_dataset.csv,geolocation_state,string,0,0.0,not counted
+olist_order_items_dataset.csv,order_id,string,0,0.0,98666
+olist_order_items_dataset.csv,order_item_id,integer-like text,0,0.0,21
+olist_order_items_dataset.csv,product_id,string,0,0.0,32951
+olist_order_items_dataset.csv,seller_id,string,0,0.0,3095
+olist_order_items_dataset.csv,shipping_limit_date,datetime-like text,0,0.0,not counted
+olist_order_items_dataset.csv,price,numeric-like text,0,0.0,not counted
+olist_order_items_dataset.csv,freight_value,numeric-like text,0,0.0,not counted
+olist_order_payments_dataset.csv,order_id,string,0,0.0,99440
+olist_order_payments_dataset.csv,payment_sequential,integer-like text,0,0.0,29
+olist_order_payments_dataset.csv,payment_type,string,0,0.0,not counted
+olist_order_payments_dataset.csv,payment_installments,integer-like text,0,0.0,not counted
+olist_order_payments_dataset.csv,payment_value,numeric-like text,0,0.0,not counted
+olist_order_reviews_dataset.csv,review_id,string,0,0.0,98410
+olist_order_reviews_dataset.csv,order_id,string,0,0.0,98673
+olist_order_reviews_dataset.csv,review_score,integer-like text,0,0.0,not counted
+olist_order_reviews_dataset.csv,review_comment_title,string,87656,88.3415,not counted
+olist_order_reviews_dataset.csv,review_comment_message,string,58247,58.7025,not counted
+olist_order_reviews_dataset.csv,review_creation_date,datetime-like text,0,0.0,not counted
+olist_order_reviews_dataset.csv,review_answer_timestamp,datetime-like text,0,0.0,not counted
+olist_orders_dataset.csv,order_id,string,0,0.0,99441
+olist_orders_dataset.csv,customer_id,string,0,0.0,99441
+olist_orders_dataset.csv,order_status,string,0,0.0,not counted
+olist_orders_dataset.csv,order_purchase_timestamp,datetime-like text,0,0.0,not counted
+olist_orders_dataset.csv,order_approved_at,datetime-like text,160,0.1609,not counted
+olist_orders_dataset.csv,order_delivered_carrier_date,datetime-like text,1783,1.793,not counted
+olist_orders_dataset.csv,order_delivered_customer_date,datetime-like text,2965,2.9817,not counted
+olist_orders_dataset.csv,order_estimated_delivery_date,datetime-like text,0,0.0,not counted
+olist_products_dataset.csv,product_id,string,0,0.0,32951
+olist_products_dataset.csv,product_category_name,string,610,1.8512,73
+olist_products_dataset.csv,product_name_lenght,integer-like text,610,1.8512,not counted
+olist_products_dataset.csv,product_description_lenght,integer-like text,610,1.8512,not counted
+olist_products_dataset.csv,product_photos_qty,integer-like text,610,1.8512,not counted
+olist_products_dataset.csv,product_weight_g,integer-like text,2,0.0061,not counted
+olist_products_dataset.csv,product_length_cm,integer-like text,2,0.0061,not counted
+olist_products_dataset.csv,product_height_cm,integer-like text,2,0.0061,not counted
+olist_products_dataset.csv,product_width_cm,integer-like text,2,0.0061,not counted
+olist_sellers_dataset.csv,seller_id,string,0,0.0,3095
+olist_sellers_dataset.csv,seller_zip_code_prefix,integer-like text,0,0.0,2246
+olist_sellers_dataset.csv,seller_city,string,0,0.0,not counted
+olist_sellers_dataset.csv,seller_state,string,0,0.0,not counted
+product_category_name_translation.csv,product_category_name,string,0,0.0,71
+product_category_name_translation.csv,product_category_name_english,string,0,0.0,not counted

@@ -1,0 +1,58 @@
+# E-Commerce Business Intelligence & Customer Analytics Platform
+
+A portfolio project analyzing the Olist Brazilian E-Commerce Public Dataset with Python, SQL, Excel, and Power BI. The repository is a work in progress: the Python profile/clean/analyze pipeline runs locally; SQL, advanced EDA, Excel reporting, and Power BI deliverables are being completed in stages.
+
+## Business problem
+
+Build a reliable view of marketplace sales, customer behavior, products, sellers, payments, delivery, and satisfaction. The analysis uses explicit data grains and aggregates one-to-many order facts before combining them to avoid double counting.
+
+## Dataset
+
+Source: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+
+The dataset contains nine related CSV files. Raw and processed data are intentionally excluded from Git. Download the dataset from Kaggle, extract the CSVs into `data/raw/`, or use the local `data/source_archive.zip` if you already have it. Keep Kaggle credentials outside the repository.
+
+## Run on macOS
+
+Double-click `run_project.command`. It creates the virtual environment if needed, installs missing Python packages, extracts the local archive when necessary, runs the Python workflow, and opens the chart folder when the OS allows it.
+
+Or run from Terminal:
+
+```bash
+cd ~/Documents/ecommerce-business-intelligence
+source .venv/bin/activate
+python run_pipeline.py
+```
+
+For a fresh setup, create the environment and install the dependencies first:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+## Current Python outputs
+
+- `reports/dataset_inventory.md` and `reports/dataset_profile.json` — measured table inventory, candidate key checks, and relationship coverage.
+- `reports/data_quality_report.md` and `.json` — row counts, missingness, timestamp parsing, and documented geolocation duplicate handling.
+- `reports/analysis/` — initial sales, category, customer frequency, and delivery output tables plus two charts.
+- `excel/ecommerce_analysis.xlsx` — initial KPI, monthly sales, category, and customer frequency workbook with charts.
+
+Current revenue definition: merchandise item `price` summed for delivered orders, excluding freight. Payment value is analyzed separately. Initial outputs are descriptive and require further validation before business recommendations are finalized.
+
+## Project structure
+
+- `data/raw/` — local original CSVs (ignored by Git)
+- `data/processed/` — local processed CSVs (ignored by Git)
+- `notebooks/` — guided analysis notebooks
+- `sql/` — PostgreSQL schema, import notes, and business queries
+- `reports/` — profiling, data quality, analysis outputs, and report drafts
+- `documentation/` — data dictionary, relationships, methods, and Power BI model notes
+- `excel/` — generated workbook
+- `powerbi/` — dashboard assets and guidance
+
+## Remaining work
+
+Complete data validation and cleaning, expand EDA to the requested business questions and visualizations, run and reconcile the SQL queries in PostgreSQL, add Excel formulas and Pivot reports, build the five-page Power BI report, and write evidence-backed business recommendations. Power BI Desktop requires Windows; the dashboard authoring step needs a Windows machine or virtual machine.

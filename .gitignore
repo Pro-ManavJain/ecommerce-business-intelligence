@@ -1,0 +1,21 @@
+# Dataset files and local exports
+/data/source_archive.zip
+/data/raw/*
+/data/processed/*
+!/data/raw/.gitkeep
+!/data/processed/.gitkeep
+/reports/analysis/customer_order_frequency.csv
+/reports/analysis/order_delivery_metrics.csv
+
+# Python environments, caches and generated noise
+.venv/
+.cache/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+.DS_Store
+.vscode/
+
+# Credentials
+kaggle.json
+.env
