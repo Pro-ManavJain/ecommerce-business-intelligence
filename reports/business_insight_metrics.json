@@ -1,0 +1,178 @@
+{
+  "definitions": {
+    "revenue": "Sum of item price for delivered orders. Freight excluded.",
+    "customer_identity": "customer_unique_id, grouped across order-level customer_id records.",
+    "late": "Customer delivery timestamp later than estimated delivery timestamp.",
+    "review_join": "Mean review score per order, then one-to-one join to delivered orders.",
+    "seller_delivery": "Delivered orders with exactly one distinct seller; seller results require at least 50 such orders.",
+    "payment_value": "Recorded payment rows across order statuses; can differ from delivered merchandise value."
+  },
+  "delivered_merchandise_revenue_brl": 13221498.11,
+  "delivered_orders": 96478,
+  "average_order_value_brl": 137.0415857501192,
+  "unique_delivered_customers": 93358,
+  "repeat_delivered_customers": 2801,
+  "repeat_delivered_customer_rate_pct": 3.0002784978255748,
+  "single_order_customer_count": 90557,
+  "single_order_customer_share_pct": 96.99972150217442,
+  "mean_valid_delivery_days": 12.558217098051976,
+  "late_delivery_rate_pct": 8.112366538820359,
+  "late_review_comparison": {
+    "on_time_or_early": {
+      "orders": 88652,
+      "reviewed_orders": 88171,
+      "mean_review_score": 4.294310676601906,
+      "score_1_or_2_share_pct": 9.187828197479897
+    },
+    "late": {
+      "orders": 7826,
+      "reviewed_orders": 7661,
+      "mean_review_score": 2.566505678109907,
+      "score_1_or_2_share_pct": 53.987730061349694
+    }
+  },
+  "top_five_category_revenue_share_pct": 39.831496977009365,
+  "top_five_categories": [
+    {
+      "category": "health_beauty",
+      "merchandise_value": 1233131.72,
+      "units": 9465,
+      "products": 2397
+    },
+    {
+      "category": "watches_gifts",
+      "merchandise_value": 1166176.98,
+      "units": 5859,
+      "products": 1300
+    },
+    {
+      "category": "bed_bath_table",
+      "merchandise_value": 1023434.76,
+      "units": 10953,
+      "products": 2991
+    },
+    {
+      "category": "sports_leisure",
+      "merchandise_value": 954852.55,
+      "units": 8431,
+      "products": 2822
+    },
+    {
+      "category": "computers_accessories",
+      "merchandise_value": 888724.61,
+      "units": 7644,
+      "products": 1600
+    }
+  ],
+  "highest_revenue_state": {
+    "customer_state": "SP",
+    "orders": 40501,
+    "merchandise_value": 5067633.16
+  },
+  "highest_late_rate_states_min_100_orders": [
+    {
+      "customer_state": "AL",
+      "delivered_orders": 397,
+      "late_pct": 23.929471032745592,
+      "avg_delivery_days": 24.543855361974067
+    },
+    {
+      "customer_state": "MA",
+      "delivered_orders": 717,
+      "late_pct": 19.665271966527197,
+      "avg_delivery_days": 21.57297647412056
+    },
+    {
+      "customer_state": "PI",
+      "delivered_orders": 476,
+      "late_pct": 15.966386554621849,
+      "avg_delivery_days": 19.45709826291628
+    },
+    {
+      "customer_state": "CE",
+      "delivered_orders": 1279,
+      "late_pct": 15.32447224394058,
+      "avg_delivery_days": 21.26657863492891
+    },
+    {
+      "customer_state": "SE",
+      "delivered_orders": 335,
+      "late_pct": 15.223880597014924,
+      "avg_delivery_days": 21.519788280818133
+    }
+  ],
+  "credit_card_payment_value_share_pct": 78.34458352834916,
+  "rfm_segment_counts": [
+    {
+      "segment": "At risk / previously frequent",
+      "customers": 86
+    },
+    {
+      "segment": "Loyal / high-frequency",
+      "customers": 142
+    },
+    {
+      "segment": "Needs reactivation",
+      "customers": 46593
+    },
+    {
+      "segment": "Recent / low-frequency",
+      "customers": 46537
+    }
+  ],
+  "single_seller_orders_in_delivery_scorecard": 95203,
+  "sellers_with_50plus_single_seller_orders": 415,
+  "seller_delivery_outliers": [
+    {
+      "seller_id": "54965bbe3e4f07ae045b90b0b8541f52",
+      "delivered_orders": 72,
+      "late_rate_pct": 30.555555555555557
+    },
+    {
+      "seller_id": "a49928bcdf77c55c6d6e05e09a9b4ca5",
+      "delivered_orders": 93,
+      "late_rate_pct": 26.881720430107524
+    },
+    {
+      "seller_id": "beadbee30901a7f61d031b6b686095ad",
+      "delivered_orders": 63,
+      "late_rate_pct": 25.396825396825395
+    },
+    {
+      "seller_id": "06a2c3af7b3aee5d69171b0e14f0ee87",
+      "delivered_orders": 388,
+      "late_rate_pct": 23.195876288659793
+    },
+    {
+      "seller_id": "cac4c8e7b1ca6252d8f20b2fc1a2e4af",
+      "delivered_orders": 69,
+      "late_rate_pct": 23.18840579710145
+    },
+    {
+      "seller_id": "1ca7077d890b907f89be8c954a02686a",
+      "delivered_orders": 106,
+      "late_rate_pct": 22.641509433962266
+    },
+    {
+      "seller_id": "6039e27294dc75811c0d8a39069f52c0",
+      "delivered_orders": 62,
+      "late_rate_pct": 22.58064516129032
+    },
+    {
+      "seller_id": "712e6ed8aa4aa1fa65dab41fed5737e4",
+      "delivered_orders": 77,
+      "late_rate_pct": 22.07792207792208
+    },
+    {
+      "seller_id": "ea566164622c6b439516ab18062c42cd",
+      "delivered_orders": 50,
+      "late_rate_pct": 22.0
+    },
+    {
+      "seller_id": "d13e50eaa47b4cbe9eb81465865d8cfc",
+      "delivered_orders": 66,
+      "late_rate_pct": 21.21212121212121
+    }
+  ],
+  "source_period_end": "2018-08-29 15:00:37+00:00"
+}

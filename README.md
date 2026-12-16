@@ -1,6 +1,6 @@
 # E-Commerce Business Intelligence & Customer Analytics Platform
 
-A portfolio project analyzing the Olist Brazilian E-Commerce Public Dataset with Python, PostgreSQL, Excel, and Power BI. Python profiling, cleaning, validation, EDA, Excel generation, PostgreSQL import, and SQL-to-Python reconciliation run locally. Power BI and final management recommendations remain in progress.
+A portfolio project analyzing the Olist Brazilian E-Commerce Public Dataset with Python, PostgreSQL, Excel, and a Power BI handoff. Python profiling, cleaning, validation, EDA, Excel generation, PostgreSQL import, SQL-to-Python reconciliation, and evidence-based management reporting are included.
 
 ## Business problem
 
@@ -46,6 +46,11 @@ python -m pip install -r requirements.txt
 - `sql/schema.sql`, `sql/data_import.sql`, and `sql/business_analysis_queries.sql` — relational schema, `\copy` import, and 35 documented business queries.
 - `documentation/sql_query_guide.md` — SQL definitions, setup instructions, query catalog, and interpretation guide.
 - `reconcile_sql.py` and `reports/sql_python_reconciliation.md` — rerun the query collection, compare imported row counts, headline KPIs, and RFM segment counts with Python.
+- `build_business_insights.py` — reproduce order-grain customer, delivery, category, state, seller, payment, and review metrics without one-to-many join fan-out.
+- `reports/business_insights.md` and `reports/executive_summary.md` — measured findings, limitations, recommendations, and management summary.
+- `reports/business_insight_metrics.json` and `reports/seller_delivery_scorecard_50plus.csv` — aggregate evidence backing the report; the seller file includes only sellers meeting the stated 50-order threshold.
+- `reports/management_presentation.pptx` — six-slide management review with chart source notes and recommendations.
+- `documentation/powerbi_data_model.md` and `documentation/powerbi_dax.md` — model blueprint and grain-safe measure definitions for building the native report in Power BI Desktop.
 
 Run the EDA directly with `python eda_analysis.py`; it uses only the processed tables in `data/processed/`. The notebook `notebooks/03_exploratory_data_analysis.ipynb` explains the questions, definitions, methods, interpretations, common mistakes, and interview topics.
 
@@ -66,4 +71,6 @@ Current revenue definition: merchandise item `price` summed for delivered orders
 
 ## Remaining work
 
-Remaining work: create native Excel PivotTables/PivotCharts if strict native pivot objects are required, build the five-page Power BI report, and write evidence-backed business recommendations. The current Excel workbook uses filterable formula-backed summaries and standard charts; this distinction is documented. Power BI Desktop requires Windows; dashboard authoring needs a Windows machine or virtual machine.
+The evidence-backed recommendations and management presentation are complete. The Excel workbook uses filterable formula summaries and standard charts; it does not contain native PivotTables/PivotCharts. The model and DAX handoff are ready, but a native `.pbix` still needs to be authored and saved in Power BI Desktop. This Mac setup does not currently have Power BI Desktop available. The native pivot objects can likewise be added in desktop Excel if required.
+
+PostgreSQL setup on this Mac is confirmed: Homebrew started `postgresql@17`. Follow `documentation/sql_query_guide.md` to create/load the project database or rerun the verified queries.
