@@ -36,7 +36,8 @@ python -m pip install -r requirements.txt
 ## Current Python outputs
 
 - `reports/dataset_inventory.md` and `reports/dataset_profile.json` — measured table inventory, candidate key checks, and relationship coverage.
-- `reports/data_quality_report.md` and `.json` — row counts, missingness, timestamp parsing, and documented geolocation duplicate handling.
+- `reports/data_quality_report.md` and `.json` — cleaning actions, row counts, missingness, timestamp parsing, and documented geolocation duplicate handling.
+- `reports/validation_report.md` and `.json` — candidate key, reference, domain, numeric range, postal prefix, timestamp chronology, and category coverage checks.
 - `reports/analysis/` — initial sales, category, customer frequency, and delivery output tables plus two charts.
 - `excel/ecommerce_analysis.xlsx` — initial KPI, monthly sales, category, and customer frequency workbook with charts.
 

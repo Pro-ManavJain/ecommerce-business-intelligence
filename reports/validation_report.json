@@ -1,0 +1,465 @@
+{
+  "source": "Olist CSVs in data/raw; cleaned copies in data/processed",
+  "checks": [
+    {
+      "check": "Row count preserved: olist_customers_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 99441,
+        "processed": 99441
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_geolocation_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 1000163,
+        "processed": 738332
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_order_items_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 112650,
+        "processed": 112650
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_order_payments_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 103886,
+        "processed": 103886
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_order_reviews_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 99224,
+        "processed": 99224
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_orders_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 99441,
+        "processed": 99441
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_products_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 32951,
+        "processed": 32951
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: olist_sellers_dataset.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 3095,
+        "processed": 3095
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Row count preserved: product_category_name_translation.csv",
+      "status": "PASS",
+      "observed": {
+        "raw": 71,
+        "processed": 71
+      },
+      "detail": "Only exact duplicate geolocation rows may be removed from the processed copy."
+    },
+    {
+      "check": "Candidate key unique: olist_orders_dataset.csv (order_id)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: olist_customers_dataset.csv (customer_id)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: olist_products_dataset.csv (product_id)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: olist_sellers_dataset.csv (seller_id)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: olist_order_items_dataset.csv (order_id, order_item_id)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: olist_order_payments_dataset.csv (order_id, payment_sequential)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: olist_order_reviews_dataset.csv (review_id, order_id)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Candidate key unique: product_category_name_translation.csv (product_category_name)",
+      "status": "PASS",
+      "observed": {
+        "duplicate_rows": 0
+      },
+      "detail": "A key is evaluated at the table grain; item, payment, and review tables use composite keys."
+    },
+    {
+      "check": "Foreign-key coverage: orders.customer_id",
+      "status": "PASS",
+      "observed": {
+        "distinct_child_keys": 99441,
+        "unmatched_keys": 0
+      },
+      "detail": "All distinct child keys should resolve to a parent row."
+    },
+    {
+      "check": "Foreign-key coverage: order_items.order_id",
+      "status": "PASS",
+      "observed": {
+        "distinct_child_keys": 98666,
+        "unmatched_keys": 0
+      },
+      "detail": "All distinct child keys should resolve to a parent row."
+    },
+    {
+      "check": "Foreign-key coverage: order_items.product_id",
+      "status": "PASS",
+      "observed": {
+        "distinct_child_keys": 32951,
+        "unmatched_keys": 0
+      },
+      "detail": "All distinct child keys should resolve to a parent row."
+    },
+    {
+      "check": "Foreign-key coverage: order_items.seller_id",
+      "status": "PASS",
+      "observed": {
+        "distinct_child_keys": 3095,
+        "unmatched_keys": 0
+      },
+      "detail": "All distinct child keys should resolve to a parent row."
+    },
+    {
+      "check": "Foreign-key coverage: payments.order_id",
+      "status": "PASS",
+      "observed": {
+        "distinct_child_keys": 99440,
+        "unmatched_keys": 0
+      },
+      "detail": "All distinct child keys should resolve to a parent row."
+    },
+    {
+      "check": "Foreign-key coverage: reviews.order_id",
+      "status": "PASS",
+      "observed": {
+        "distinct_child_keys": 98673,
+        "unmatched_keys": 0
+      },
+      "detail": "All distinct child keys should resolve to a parent row."
+    },
+    {
+      "check": "Order status domain",
+      "status": "PASS",
+      "observed": [],
+      "detail": "Expected source statuses are delivered, shipped, canceled, unavailable, invoiced, processing, created, and approved."
+    },
+    {
+      "check": "Payment type domain",
+      "status": "PASS",
+      "observed": [],
+      "detail": "Unrecognized categories are flagged for review, not silently recoded."
+    },
+    {
+      "check": "Numeric range: olist_order_items_dataset.csv.price",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be greater than zero"
+    },
+    {
+      "check": "Numeric range: olist_order_items_dataset.csv.freight_value",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be nonnegative"
+    },
+    {
+      "check": "Numeric range: olist_order_payments_dataset.csv.payment_value",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be nonnegative; zero values are reviewed separately"
+    },
+    {
+      "check": "Numeric range: olist_order_payments_dataset.csv.payment_installments",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be nonnegative"
+    },
+    {
+      "check": "Numeric range: olist_order_reviews_dataset.csv.review_score",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be an integer from 1 to 5"
+    },
+    {
+      "check": "Numeric range: olist_geolocation_dataset.csv.geolocation_lat",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be between -90 and 90"
+    },
+    {
+      "check": "Numeric range: olist_geolocation_dataset.csv.geolocation_lng",
+      "status": "PASS",
+      "observed": {
+        "invalid_non_null_values": 0
+      },
+      "detail": "must be between -180 and 180"
+    },
+    {
+      "check": "Zero-valued payment records classified",
+      "status": "PASS",
+      "observed": {
+        "zero_value_rows": 9,
+        "payment_type_counts": {
+          "voucher": 6,
+          "not_defined": 3
+        },
+        "orders_with_other_payment_rows_and_positive_total": 5,
+        "sole_zero_not_defined_cancelled_orders": 3
+      },
+      "detail": "Zero voucher rows occur alongside positive payment rows; three zero not_defined rows are sole payment rows for canceled orders. All are retained; negative payment values remain invalid."
+    },
+    {
+      "check": "Postal prefix format: olist_customers_dataset.csv.customer_zip_code_prefix",
+      "status": "PASS",
+      "observed": {
+        "malformed_non_null_values": 0
+      },
+      "detail": "Postal prefixes are identifiers and should remain five-character text, including leading zeros."
+    },
+    {
+      "check": "Postal prefix format: olist_sellers_dataset.csv.seller_zip_code_prefix",
+      "status": "PASS",
+      "observed": {
+        "malformed_non_null_values": 0
+      },
+      "detail": "Postal prefixes are identifiers and should remain five-character text, including leading zeros."
+    },
+    {
+      "check": "Postal prefix format: olist_geolocation_dataset.csv.geolocation_zip_code_prefix",
+      "status": "PASS",
+      "observed": {
+        "malformed_non_null_values": 0
+      },
+      "detail": "Postal prefixes are identifiers and should remain five-character text, including leading zeros."
+    },
+    {
+      "check": "Timestamp chronology: approval before purchase",
+      "status": "PASS",
+      "observed": {
+        "violating_rows": 0
+      },
+      "detail": "Chronology anomalies are reported for investigation and are not changed automatically."
+    },
+    {
+      "check": "Timestamp chronology: carrier handoff before purchase",
+      "status": "REVIEW",
+      "observed": {
+        "violating_rows": 166
+      },
+      "detail": "Chronology anomalies are reported for investigation and are not changed automatically."
+    },
+    {
+      "check": "Timestamp chronology: delivery before purchase",
+      "status": "PASS",
+      "observed": {
+        "violating_rows": 0
+      },
+      "detail": "Chronology anomalies are reported for investigation and are not changed automatically."
+    },
+    {
+      "check": "Timestamp chronology: customer delivery before carrier handoff",
+      "status": "REVIEW",
+      "observed": {
+        "violating_rows": 23
+      },
+      "detail": "Chronology anomalies are reported for investigation and are not changed automatically."
+    },
+    {
+      "check": "Timestamp chronology: estimated delivery before purchase",
+      "status": "PASS",
+      "observed": {
+        "violating_rows": 0
+      },
+      "detail": "Chronology anomalies are reported for investigation and are not changed automatically."
+    },
+    {
+      "check": "Timestamp chronology: review answer before review creation",
+      "status": "PASS",
+      "observed": {
+        "violating_rows": 0
+      },
+      "detail": "Review event ordering check."
+    },
+    {
+      "check": "Product category translation coverage",
+      "status": "REVIEW",
+      "observed": {
+        "untranslated_categories": [
+          "pc_gamer",
+          "portateis_cozinha_e_preparadores_de_alimentos"
+        ],
+        "blank_product_categories": 610
+      },
+      "detail": "Untranslated nonblank categories and missing category values are documented separately."
+    }
+  ],
+  "review_context": {
+    "carrier_before_purchase": {
+      "rows": 166,
+      "within_two_hours_of_purchase": 160,
+      "earlier_than_24_hours": 2,
+      "most_extreme_hours_before_purchase": -4109.098
+    },
+    "customer_delivery_before_carrier": {
+      "rows": 23,
+      "purchase_year_counts": {
+        "2016": 4,
+        "2017": 19
+      },
+      "median_hours_before_carrier": -39.864,
+      "most_extreme_hours_before_carrier": -386.308
+    },
+    "category_translation": {
+      "untranslated_nonblank_categories": [
+        "pc_gamer",
+        "portateis_cozinha_e_preparadores_de_alimentos"
+      ],
+      "blank_product_category_rows": 610
+    }
+  },
+  "missing_values_by_table": {
+    "olist_customers_dataset.csv": {},
+    "olist_geolocation_dataset.csv": {},
+    "olist_order_items_dataset.csv": {},
+    "olist_order_payments_dataset.csv": {},
+    "olist_order_reviews_dataset.csv": {
+      "review_comment_title": 87656,
+      "review_comment_message": 58247
+    },
+    "olist_orders_dataset.csv": {
+      "order_approved_at": 160,
+      "order_delivered_carrier_date": 1783,
+      "order_delivered_customer_date": 2965
+    },
+    "olist_products_dataset.csv": {
+      "product_category_name": 610,
+      "product_name_lenght": 610,
+      "product_description_lenght": 610,
+      "product_photos_qty": 610,
+      "product_weight_g": 2,
+      "product_length_cm": 2,
+      "product_height_cm": 2,
+      "product_width_cm": 2
+    },
+    "olist_sellers_dataset.csv": {},
+    "product_category_name_translation.csv": {}
+  },
+  "row_counts": {
+    "olist_customers_dataset.csv": {
+      "raw": 99441,
+      "processed": 99441
+    },
+    "olist_geolocation_dataset.csv": {
+      "raw": 1000163,
+      "processed": 738332
+    },
+    "olist_order_items_dataset.csv": {
+      "raw": 112650,
+      "processed": 112650
+    },
+    "olist_order_payments_dataset.csv": {
+      "raw": 103886,
+      "processed": 103886
+    },
+    "olist_order_reviews_dataset.csv": {
+      "raw": 99224,
+      "processed": 99224
+    },
+    "olist_orders_dataset.csv": {
+      "raw": 99441,
+      "processed": 99441
+    },
+    "olist_products_dataset.csv": {
+      "raw": 32951,
+      "processed": 32951
+    },
+    "olist_sellers_dataset.csv": {
+      "raw": 3095,
+      "processed": 3095
+    },
+    "product_category_name_translation.csv": {
+      "raw": 71,
+      "processed": 71
+    }
+  },
+  "summary": {
+    "checks_total": 43,
+    "pass": 40,
+    "review": 3,
+    "fail": 0
+  }
+}
