@@ -1,0 +1,6 @@
+payment_type,payment_value,payment_rows,orders
+boleto,2869361.27,19784,19784
+credit_card,12542084.19,76795,76505
+debit_card,217989.79,1529,1528
+not_defined,0.0,3,3
+voucher,379436.87,5775,3866

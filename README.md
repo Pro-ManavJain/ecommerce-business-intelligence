@@ -38,8 +38,11 @@ python -m pip install -r requirements.txt
 - `reports/dataset_inventory.md` and `reports/dataset_profile.json` — measured table inventory, candidate key checks, and relationship coverage.
 - `reports/data_quality_report.md` and `.json` — cleaning actions, row counts, missingness, timestamp parsing, and documented geolocation duplicate handling.
 - `reports/validation_report.md` and `.json` — candidate key, reference, domain, numeric range, postal prefix, timestamp chronology, and category coverage checks.
-- `reports/analysis/` — initial sales, category, customer frequency, and delivery output tables plus two charts.
-- `excel/ecommerce_analysis.xlsx` — initial KPI, monthly sales, category, and customer frequency workbook with charts.
+- `reports/eda_key_findings.md` — measured EDA summary, interpretation, assumptions, and limits.
+- `reports/analysis/` — aggregated EDA tables and 21 visualizations across sales, customers, products, sellers, delivery, satisfaction, and payments.
+- `excel/ecommerce_analysis.xlsx` — KPI, monthly sales, sorted category, and customer RFM segment workbook with charts.
+
+Run the EDA directly with `python eda_analysis.py`; it uses only the processed tables in `data/processed/`. The notebook `notebooks/03_exploratory_data_analysis.ipynb` explains the questions, definitions, methods, interpretations, common mistakes, and interview topics.
 
 Current revenue definition: merchandise item `price` summed for delivered orders, excluding freight. Payment value is analyzed separately. Initial outputs are descriptive and require further validation before business recommendations are finalized.
 

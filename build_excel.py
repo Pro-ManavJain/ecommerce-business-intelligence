@@ -10,25 +10,22 @@ ROOT = Path(__file__).resolve().parent
 ANALYSIS = ROOT / "reports" / "analysis"
 OUTPUT = ROOT / "excel" / "ecommerce_analysis.xlsx"
 OUTPUT.parent.mkdir(exist_ok=True)
-required = ["summary_metrics.csv", "monthly_sales.csv", "category_performance.csv", "customer_order_frequency.csv"]
+required = ["summary_metrics.csv", "monthly_sales.csv", "category_performance.csv", "customer_segments.csv"]
 missing = [name for name in required if not (ANALYSIS / name).exists()]
 if missing:
-    raise SystemExit("Run python analyze.py first. Missing: " + ", ".join(missing))
+    raise SystemExit("Run python eda_analysis.py first. Missing: " + ", ".join(missing))
 
 metrics = pd.read_csv(ANALYSIS / "summary_metrics.csv", index_col=0).reset_index()
 metrics.columns = ["Metric", "Value"]
 monthly = pd.read_csv(ANALYSIS / "monthly_sales.csv")
 categories = pd.read_csv(ANALYSIS / "category_performance.csv")
-frequency_raw = pd.read_csv(ANALYSIS / "customer_order_frequency.csv")
-frequency = (frequency_raw.groupby("order_count", as_index=False)
-             .agg(customers=("customer_unique_id", "count"))
-             .sort_values("order_count"))
+segments = pd.read_csv(ANALYSIS / "customer_segments.csv")
 
 with pd.ExcelWriter(OUTPUT, engine="openpyxl") as writer:
     metrics.to_excel(writer, sheet_name="Executive KPIs", index=False)
     monthly.to_excel(writer, sheet_name="Monthly Sales", index=False)
     categories.to_excel(writer, sheet_name="Category Performance", index=False)
-    frequency.to_excel(writer, sheet_name="Customer Frequency", index=False)
+    segments.to_excel(writer, sheet_name="Customer Segments", index=False)
 
 wb = load_workbook(OUTPUT)
 header_fill = PatternFill("solid", fgColor="17365D")
@@ -67,4 +64,4 @@ chart.set_categories(Reference(ws, min_col=1, min_row=2, max_row=end)); chart.he
 ws.add_chart(chart, "E2")
 wb.save(OUTPUT)
 print(f"Created {OUTPUT}")
-print("Workbook contains compact KPI, monthly, category and customer-frequency reports with charts.")
+print("Workbook contains measured KPIs, monthly sales, sorted category performance and RFM segment summaries with charts.")

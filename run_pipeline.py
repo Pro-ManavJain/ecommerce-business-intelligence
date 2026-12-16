@@ -37,7 +37,7 @@ raw_files = list(RAW.glob("*.csv"))
 refresh_profile = (not profile_report.exists()) or any(
     csv_file.stat().st_mtime > profile_report.stat().st_mtime for csv_file in raw_files
 )
-stages = (["profile_dataset.py"] if refresh_profile else []) + ["clean_data.py", "validate_data.py", "analyze.py", "build_excel.py"]
+stages = (["profile_dataset.py"] if refresh_profile else []) + ["clean_data.py", "validate_data.py", "eda_analysis.py", "build_excel.py"]
 for script in stages:
     print(f"\n=== {script} ===", flush=True)
     subprocess.run([sys.executable, str(ROOT / script)], check=True, cwd=ROOT)

@@ -1,0 +1,23 @@
+{
+  "revenue_definition": "Sum of order-item price for delivered orders only; excludes freight, payment rows are not used as revenue.",
+  "merchandise_revenue_brl": 13221498.11,
+  "delivered_orders": 96478,
+  "average_order_value_brl": 137.0415857501192,
+  "unique_delivered_customers": 93358,
+  "repeat_delivered_customers": 2801,
+  "repeat_customer_rate_pct": 3.0002784978255748,
+  "mean_valid_purchase_to_delivery_days": 12.558217098051976,
+  "late_rate_among_delivered_pct": 8.112366538820359,
+  "average_review_score": 4.08642062404257,
+  "review_count": 99224,
+  "payment_value_brl": 16008872.120000001,
+  "visualizations_created": 21,
+  "customer_cutoff_timestamp": "2018-08-29 15:00:37+00:00",
+  "notes": [
+    "Customer metrics use customer_unique_id; customer_id is order-level in this source.",
+    "R and M scores use tie-preserving percentile quartiles; F score uses explicit delivered-order-count bands (1, 2, 3\u20134, 5+).",
+    "Cohorts are based on first delivered purchase month; months with incomplete follow-up are right-censored.",
+    "Late means customer delivery timestamp is later than the estimated delivery timestamp.",
+    "Negative source delivery intervals are excluded from duration calculations, not deleted from source tables."
+  ]
+}
