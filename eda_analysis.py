@@ -84,12 +84,14 @@ def run_eda():
         last_purchase=("order_purchase_timestamp", "max"), first_purchase=("order_purchase_timestamp", "min"))
     cutoff = customer_delivered.order_purchase_timestamp.max()
     frequency["recency_days"] = (cutoff - frequency.last_purchase).dt.total_seconds() / 86400
-    # Tie-preserving percentile bands for R and M. Frequency uses explicit count bands;
-    # rank-based qcut would arbitrarily label many one-order buyers as high frequency.
+    # Tie-preserving percentile cut points for R and M, matching percentile_cont in SQL.
+    # Frequency uses explicit count bands; rank-based qcut would arbitrarily label
+    # many one-order buyers as high frequency.
     def quartile_score(values, ascending=True):
-        pct = values.rank(method="average", pct=True)
-        labels = [1, 2, 3, 4] if ascending else [4, 3, 2, 1]
-        return pd.cut(pct, bins=[0, .25, .50, .75, 1.0], labels=labels, include_lowest=True).astype(int)
+        q25, q50, q75 = values.quantile([.25, .50, .75]).tolist()
+        if ascending:
+            return np.select([values.le(q25), values.le(q50), values.le(q75)], [1, 2, 3], default=4).astype(int)
+        return np.select([values.le(q25), values.le(q50), values.le(q75)], [4, 3, 2], default=1).astype(int)
 
     frequency["r_score"] = quartile_score(frequency.recency_days, ascending=False)
     frequency["f_score"] = np.select(
@@ -216,7 +218,7 @@ def run_eda():
         "visualizations_created": chart_count,
         "customer_cutoff_timestamp": str(cutoff),
         "notes": ["Customer metrics use customer_unique_id; customer_id is order-level in this source.",
-                  "R and M scores use tie-preserving percentile quartiles; F score uses explicit delivered-order-count bands (1, 2, 3–4, 5+).",
+                  "R and M scores use tie-preserving percentile_cont-style quartile cut points; F score uses explicit delivered-order-count bands (1, 2, 3–4, 5+).",
                   "Cohorts are based on first delivered purchase month; months with incomplete follow-up are right-censored.",
                   "Late means customer delivery timestamp is later than the estimated delivery timestamp.",
                   "Negative source delivery intervals are excluded from duration calculations, not deleted from source tables."]

@@ -15,7 +15,7 @@
   "customer_cutoff_timestamp": "2018-08-29 15:00:37+00:00",
   "notes": [
     "Customer metrics use customer_unique_id; customer_id is order-level in this source.",
-    "R and M scores use tie-preserving percentile quartiles; F score uses explicit delivered-order-count bands (1, 2, 3\u20134, 5+).",
+    "R and M scores use tie-preserving percentile_cont-style quartile cut points; F score uses explicit delivered-order-count bands (1, 2, 3\u20134, 5+).",
     "Cohorts are based on first delivered purchase month; months with incomplete follow-up are right-censored.",
     "Late means customer delivery timestamp is later than the estimated delivery timestamp.",
     "Negative source delivery intervals are excluded from duration calculations, not deleted from source tables."
