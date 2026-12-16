@@ -8,10 +8,11 @@
 - Buyers are identified with `customers.customer_unique_id`; `customer_id` is the customer record linked to an order.
 - Delivery duration uses delivered orders with non-negative customer-delivery minus purchase intervals. Late means actual customer delivery is after the estimated date.
 - RFM uses delivered orders. R and M use percentile-continuous quartile cut points; F uses explicit order-count bands: 1, 2, 3–4, and 5+.
+- The SQL script sets the session timezone to UTC so month and cohort boundaries match the timestamp convention used by Python.
 
 ## Database setup on macOS
 
-`psql` is not currently available in this project environment. Install PostgreSQL using Homebrew, which is already present on the Mac:
+If `psql` is not available on a macOS machine, install PostgreSQL using Homebrew:
 
 ```bash
 brew install postgresql@17
@@ -39,7 +40,7 @@ Check imported table counts and then run the query collection:
 "$(brew --prefix postgresql@17)/bin/psql" -d olist_analytics -v ON_ERROR_STOP=1 -f sql/business_analysis_queries.sql
 ```
 
-Expected source counts are recorded in `reports/dataset_inventory.md`. The queries have not been run against PostgreSQL because `psql` is not installed yet; no SQL result is presented as observed until that import and execution occur.
+Expected source counts are recorded in `reports/dataset_inventory.md`. On this project machine, PostgreSQL 17.12 is installed, all nine processed tables are imported, and all 35 queries execute successfully. Run `python reconcile_sql.py` to rerun the query collection and compare the headline measures, RFM segment counts, and imported row counts against Python. The result is recorded in `reports/sql_python_reconciliation.md`.
 
 ## Query catalog
 

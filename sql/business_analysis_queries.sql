@@ -2,6 +2,7 @@
 -- Definitions match the Python EDA: delivered orders, item-price merchandise
 -- revenue (freight excluded), customer_unique_id for buyer identity.
 -- Important: aggregate each one-to-many fact table before joining it to another.
+SET TIME ZONE 'UTC';
 
 -- 01. How many rows are loaded at each source-table grain?
 SELECT 'orders' table_name, count(*) row_count FROM olist.orders

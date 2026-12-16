@@ -1,6 +1,6 @@
 # E-Commerce Business Intelligence & Customer Analytics Platform
 
-A portfolio project analyzing the Olist Brazilian E-Commerce Public Dataset with Python, PostgreSQL, Excel, and Power BI. The Python profiling, cleaning, validation, EDA, and Excel generation pipeline runs locally. SQL schema/import/query assets are prepared; database execution and the remaining Power BI and business-report deliverables are still in progress.
+A portfolio project analyzing the Olist Brazilian E-Commerce Public Dataset with Python, PostgreSQL, Excel, and Power BI. Python profiling, cleaning, validation, EDA, Excel generation, PostgreSQL import, and SQL-to-Python reconciliation run locally. Power BI and final management recommendations remain in progress.
 
 ## Business problem
 
@@ -43,12 +43,13 @@ python -m pip install -r requirements.txt
 - `excel/ecommerce_analysis.xlsx` — KPI, monthly sales, sorted category, and customer RFM segment workbook with charts.
 - `sql/schema.sql`, `sql/data_import.sql`, and `sql/business_analysis_queries.sql` — relational schema, `\copy` import, and 35 documented business queries.
 - `documentation/sql_query_guide.md` — SQL definitions, setup instructions, query catalog, and interpretation guide.
+- `reconcile_sql.py` and `reports/sql_python_reconciliation.md` — rerun the query collection, compare imported row counts, headline KPIs, and RFM segment counts with Python.
 
 Run the EDA directly with `python eda_analysis.py`; it uses only the processed tables in `data/processed/`. The notebook `notebooks/03_exploratory_data_analysis.ipynb` explains the questions, definitions, methods, interpretations, common mistakes, and interview topics.
 
-For PostgreSQL setup and query execution on macOS, follow `documentation/sql_query_guide.md`. The SQL scripts have not yet been run because `psql` is not installed in the current environment.
+For PostgreSQL setup and query execution on macOS, follow `documentation/sql_query_guide.md`. Run `python reconcile_sql.py` to rerun all 35 queries and regenerate the SQL-to-Python reconciliation report.
 
-Current revenue definition: merchandise item `price` summed for delivered orders, excluding freight. Payment value is analyzed separately. Initial outputs are descriptive and require further validation before business recommendations are finalized.
+Current revenue definition: merchandise item `price` summed for delivered orders, excluding freight. Payment value is analyzed separately. Findings are descriptive and do not establish causation or profitability.
 
 ## Project structure
 
@@ -63,4 +64,4 @@ Current revenue definition: merchandise item `price` summed for delivered orders
 
 ## Remaining work
 
-Run the prepared schema, import, and 35 SQL queries in PostgreSQL and reconcile them to Python. Expand Excel with formula-driven and pivot reports, build the five-page Power BI report, and write evidence-backed business recommendations. Power BI Desktop requires Windows; dashboard authoring needs a Windows machine or virtual machine.
+Expand Excel with formula-driven and pivot reports, build the five-page Power BI report, and write evidence-backed business recommendations. Power BI Desktop requires Windows; dashboard authoring needs a Windows machine or virtual machine.
